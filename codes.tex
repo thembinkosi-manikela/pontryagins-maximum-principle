@@ -1,0 +1,373 @@
+The python code used to generate figure\eqref{fig1} is as follows;
+\begin{verbatim}
+#!/usr/bin/python
+"""
+Name : Thembinkosi E Manikela
+Course:MAT499
+ID
+: 202102865
+description:This code generates the graph for the example in section 2.2.
+"""
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Parameters
+X = 1.0
+t1 = 2.0
+t = np.linspace(0, t1, 500)
+
+# Compute K and derived quantities
+K = -2 * X / (1 - np.exp(-2 * t1))
+u1 = K * np.exp(-t)
+x1 = -0.5 * K * np.exp(-t) + (X + 0.5 * K) * np.exp(t)
+H_const = K * (X + 0.5 * K)
+H = H_const * np.ones_like(t)
+J = X**2 / (1 - np.exp(-2 * t1))
+
+# Set custom time ticks
+time_ticks = np.arange(0, t1 + 0.1, 0.5)  # [0.0, 0.5, ..., 2.0]
+
+# Create subplots
+fig, axs = plt.subplots(3, 1, figsize=(10, 10), sharex=True)
+
+# Plot state x1(t)
+axs[0].plot(t, x1, 'b', label=r'$x_1(t)$')
+axs[0].plot(0, X, 'go', label='Initial state: $x_1^{0}=1.0$')
+axs[0].plot(t1, 0, 'ro', label='Terminal state: $x_1^{1}=0$')
+axs[0].set_ylabel(r'$x_1(t)$')
+axs[0].set_title('State Trajectory $x_1(t)$')
+axs[0].legend()
+axs[0].grid(True)
+axs[0].set_xticks(time_ticks)
+axs[0].tick_params(labelbottom=True)  # Force time labels
+
+# Plot control u1(t)
+axs[1].plot(t, u1, 'g', label=r'$u_1(t)$')
+axs[1].set_ylabel(r'$u_1(t)$')
+axs[1].set_title('Optimal Control $u_1(t) = Ke^{-t}$')
+axs[1].grid(True)
+axs[1].set_xticks(time_ticks)
+axs[1].tick_params(labelbottom=True)  # Force time labels
+
+# Plot Hamiltonian H (constant)
+axs[2].plot(t, H, 'r', label='Hamiltonian (constant)')
+axs[2].set_ylabel(r'$H$')
+axs[2].set_xlabel('Time $t$')
+axs[2].set_title(rf'Hamiltonian $H = K(X + \frac{{1}}{{2}}K) = {H_const:.4f}$')
+axs[2].grid(True)
+axs[2].set_xticks(time_ticks)
+
+# Summary of parameters
+plt.figtext(0.5, 0.01, f'Parameters: X = {X}, t1 = {t1}, K = {K:.4f}, Cost J = {J:.4f}', ha='center')
+
+# Save and show
+plt.tight_layout(rect=[0, 0.03, 1, 0.97])
+plt.savefig("correct_version_positive.png", dpi=300)
+plt.show()
+\end{verbatim}
+The python code used to generate figure\eqref{fig3.1} is as follows;
+\begin{verbatim}
+#!/usr/bin/python
+"""
+Name : Thembinkosi E Manikela
+Course:MAT499
+ID   : 202102865
+description:This code visualise the general case of the optimal trajectory and optimal control.
+"""
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Parameters
+alpha = 0.1       # Heat loss coefficient
+q = 1.0           # Energy cost coefficient
+X = 38.0          # Initial temperature in degrees Celsius
+T = 13.0          # Amount to cool in degrees Celsius
+t1 = 10.0         # Time horizon in minutes
+
+# Final target temperature
+X_final = X - T
+
+# Time vector
+t = np.linspace(0, t1, 500)
+
+# Compute constants K and c
+numerator_K = 2 * alpha * q * (X - T - X * np.exp(-alpha * t1))
+denominator_K = np.exp(alpha * t1) - np.exp(-alpha * t1)
+K = numerator_K / denominator_K
+
+numerator_c = T + X * np.exp(alpha * t1) - X
+denominator_c = np.exp(alpha * t1) - np.exp(-alpha * t1)
+c = numerator_c / denominator_c
+
+# Compute optimal control u1(t) and state trajectory x1(t)
+u1 = (K * np.exp(alpha * t)) / q
+x1 = (K * np.exp(alpha * t)) / (2 * alpha * q) + c * np.exp(-alpha * t)
+
+# Plotting
+fig, axs = plt.subplots(2, 1, figsize=(10, 8), sharex=True)
+
+# Plot optimal temperature trajectory
+axs[0].plot(t, x1, 'b', label='Temperature $x_1(t)$')
+axs[0].plot(0, X, 'go', label='Initial: 38 $ ^\circ \mathrm{C}$')
+axs[0].plot(t1, X_final, 'ro', label='Target: 25 $ ^\circ \mathrm{C}$')
+axs[0].set_ylabel('Temperature $x_1(t)$ [$^\circ \mathrm{C}$]')
+axs[0].set_title('Optimal Temperature Trajectory')
+axs[0].legend()
+axs[0].grid(True)
+
+# Plot optimal control input
+axs[1].plot(t, u1, 'g', label='Cooling Power $u_1(t)$')
+axs[1].set_xlabel('Time $t$ (min)')
+axs[1].set_ylabel('Control Input $u_1(t)$')
+axs[1].set_title('Optimal Control Input')
+axs[1].legend()
+axs[1].grid(True)
+
+# Layout and save
+plt.tight_layout()
+plt.savefig("optimal_temperature_control.png", dpi=300)
+plt.show()
+\end{verbatim}
+
+The python code used to generate figure\eqref{fig3.2} is as follows;
+
+\begin{verbatim}
+#!/usr/bin/python
+"""
+Name : Thembinkosi E Manikela
+Course:MAT499
+ID   : 202102865
+description:This code visualises the optimal path and optimal control with parameters fixed and varying alpha only.
+"""
+#import libraries
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Parameters (fixed)
+q = 1.0           # Energy cost coefficient
+X = 38.0          # Initial temperature in degrees Celsius
+T = 13.0          # Amount to cool in degrees Celsius
+t1 = 10.0         # Time horizon in minutes
+X_final = X - T
+t = np.linspace(0, t1, 500)  # Time vector
+
+# Alphas to analyze
+alpha_values = [0.05, 0.075, 0.1]
+colors = ['b', 'g', 'r']
+
+# Prepare figures
+fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 8), sharex=True)
+
+# Loop over different alpha values
+for alpha, color in zip(alpha_values, colors):
+    # Compute constants
+    numerator_K = 2 * alpha * q * (X - T - X * np.exp(-alpha * t1))
+    denominator_K = np.exp(alpha * t1) - np.exp(-alpha * t1)
+    K = numerator_K / denominator_K
+
+    numerator_c = T + X * np.exp(alpha * t1) - X
+    denominator_c = np.exp(alpha * t1) - np.exp(-alpha * t1)
+    c = numerator_c / denominator_c
+
+    # Compute control and trajectory
+    u1 = (K * np.exp(alpha * t)) / q
+    x1 = (K * np.exp(alpha * t)) / (2 * alpha * q) + c * np.exp(-alpha * t)
+
+    # Plot temperature trajectory
+    ax1.plot(t, x1, color=color, label=f'α = {alpha}')
+    # Plot control input
+    ax2.plot(t, u1, color=color, label=f'α = {alpha}')
+
+# Finalize state trajectory plot
+ax1.set_ylabel('Temperature $x_1(t)$ [$^\circ \mathrm{C}$]')
+ax1.set_title('Optimal Temperature Trajectory for Different α')
+ax1.legend()
+ax1.grid(True)
+ax1.plot(0, X, 'ko')         # Initial point
+ax1.plot(t1, X_final, 'k^')  # Final target
+
+# Finalize control input plot
+ax2.set_xlabel('Time $t$ (min)')
+ax2.set_ylabel('Control Input $u_1(t)$')
+ax2.set_title('Optimal Control Input for Different α')
+ax2.legend()
+ax2.grid(True)
+
+# Save and display
+plt.tight_layout()
+plt.savefig("lqr_varying_alpha.png", dpi=300)
+plt.show()
+\end{verbatim}
+
+The python code used to generate figure\eqref{fig3.3} is as follows;
+\begin{verbatim}
+#!/usr/bin/python
+"""
+Name : Thembinkosi E Manikela
+Course:MAT499
+ID   : 202102865
+description:This code visualises the optimal path and optimal control with parameters fixed and varying T only.
+"""
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Fixed parameters
+alpha = 0.1       # Heat loss coefficient
+q = 1.0           # Energy cost coefficient
+X = 38.0          # Initial temperature in degrees Celsius
+t1 = 10.0         # Time to cool in minutes
+t = np.linspace(0, t1, 500)  # Time vector
+
+# Values of T to compare
+T_values = [13.0, 18.0, 23.0]
+colors = ['blue', 'green', 'red']
+
+# Create subplots
+fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 8), sharex=True)
+
+# Loop over each T value
+for T, color in zip(T_values, colors):
+    X_final = X - T
+
+    # Compute constants
+    numerator_K = 2 * alpha * q * (X - T - X * np.exp(-alpha * t1))
+    denominator_K = np.exp(alpha * t1) - np.exp(-alpha * t1)
+    K = numerator_K / denominator_K
+
+    numerator_c = T + X * np.exp(alpha * t1) - X
+    denominator_c = np.exp(alpha * t1) - np.exp(-alpha * t1)
+    c = numerator_c / denominator_c
+
+    # Compute trajectory and control
+    u1 = (K * np.exp(alpha * t)) / q
+    x1 = (K * np.exp(alpha * t)) / (2 * alpha * q) + c * np.exp(-alpha * t)
+
+    # Plot temperature trajectory
+    ax1.plot(t, x1, color=color, linewidth=2, linestyle='-', label=f'T = {T}°C')
+    ax1.plot(0, X, 'ko')  # Initial point
+    ax1.plot(t1, X_final, 'o', color=color, markersize=6, label=f'Final: {X_final:.1f}°C')
+
+    # Plot control input
+    ax2.plot(t, u1, color=color, linewidth=2, linestyle='-', label=f'T = {T}°C')
+
+# Customize temperature plot
+ax1.set_ylabel('Temperature $x_1(t)$ [$^\circ \mathrm{C}$]')
+ax1.set_title('Temperature Trajectories for Different Cooling Targets $T$')
+ax1.legend()
+ax1.grid(True)
+
+# Customize control input plot
+ax2.set_xlabel('Time $t$ (min)')
+ax2.set_ylabel('Control Input $u_1(t)$')
+ax2.set_title('Optimal Control Inputs for Different Cooling Targets $T$')
+ax2.legend()
+ax2.grid(True)
+
+# Save and show
+plt.tight_layout()
+plt.savefig("lqr_varying_T.png", dpi=300)
+plt.show()
+\end{verbatim}
+The python code used to generate figure\eqref{fig3.4} is as follows
+\begin{verbatim}
+#!/usr/bin/python
+"""
+Name : Thembinkosi E Manikela
+Course:MAT499
+ID   : 202102865
+description:This code visualises the optimal path and optimal control with parameters fixed and varying terminal time t1 only.
+"""
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Fixed parameters
+alpha = 0.05       # Heat loss coefficient
+q = 1.0           # Energy cost coefficient
+X = 38.0          # Initial temperature in degrees Celsius
+T = 13.0          # Amount to cool in degrees Celsius
+t1_values = [10.0, 15.0, 20.0]  # Time horizons to compare
+colors = ['blue', 'green', 'red']
+
+# Create subplots
+fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 8))
+
+# Loop over each t1 value
+for t1, color in zip(t1_values, colors):
+    t = np.linspace(0, t1, 500)
+    X_final = X - T
+
+    # Compute constants
+    numerator_K = 2 * alpha * q * (X - T - X * np.exp(-alpha * t1))
+    denominator_K = np.exp(alpha * t1) - np.exp(-alpha * t1)
+    K = numerator_K / denominator_K
+
+    numerator_c = T + X * np.exp(alpha * t1) - X
+    denominator_c = np.exp(alpha * t1) - np.exp(-alpha * t1)
+    c = numerator_c / denominator_c
+
+    # Compute trajectory and control
+    u1 = (K * np.exp(alpha * t)) / q
+    x1 = (K * np.exp(alpha * t)) / (2 * alpha * q) + c * np.exp(-alpha * t)
+
+    # Plot temperature trajectory
+    ax1.plot(t, x1, color=color, linewidth=2, linestyle='-', label=f'$t_1$ = {t1} ')
+    ax1.plot(t1, X_final, 'o', color=color, markersize=5)
+
+    # Plot control input
+    ax2.plot(t, u1, color=color, linewidth=2, linestyle='-', label=f'$t_1$ = {t1} ')
+
+# Customize temperature plot
+ax1.set_ylabel('Temperature $x_1(t)$ [$^\circ \mathrm{C}$]')
+ax1.set_title('Temperature Trajectories for Different Terminal Time $t_1$')
+ax1.legend()
+ax1.grid(True)
+ax1.plot(0, X, 'ko')  # Initial point
+
+# Customize control input plot
+ax2.set_xlabel('Time $t$ (min)')
+ax2.set_ylabel('Control Input $u_1(t)$')
+ax2.set_title('Optimal Control Inputs for Different Terminal Time $t_1$')
+ax2.legend()
+ax2.grid(True)
+
+# Save and show
+plt.tight_layout()
+plt.savefig("lqr_varying_t1.png", dpi=300)
+plt.show()    
+\end{verbatim}
+
+The python code used to generate the table\eqref{tab3.2} is as follows;
+\begin{verbatim}
+#!/usr/bin/python
+"""
+Name : Thembinkosi E Manikela
+Course:MAT499
+ID   : 202102865
+description:This code generates the value of the cost.
+"""
+import numpy as np
+
+# Fixed parameters
+alpha = 0.1       # Heat loss coefficient
+X = 38.0          # Initial temperature in degrees Celsius
+T = 13.0          # Amount to cool in degrees Celsius
+t1 = 10.0         # Time horizon in minutes
+
+# Values of q to test
+q_values = [1.0, 5.0, 10.0]
+
+def compute_cost(X, T, q, alpha, t1):
+    exp_alpha_t1 = np.exp(alpha * t1)
+    exp_neg_alpha_t1 = np.exp(-alpha * t1)
+    numerator = 2 * alpha * q * (X - T - X * exp_neg_alpha_t1)
+    denominator = exp_alpha_t1 - exp_neg_alpha_t1
+    K = numerator / denominator
+    J = (1 / (4 * alpha * q)) * (np.exp(2 * alpha * t1) - 1) * (K ** 2)
+    return J
+
+# Compute and print the cost for each q
+for q in q_values:
+    J = compute_cost(X, T, q, alpha, t1)
+    print(f"Cost J for q = {q}: {J:.4f}")
+
+\end{verbatim}

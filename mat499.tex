@@ -1,0 +1,1022 @@
+% DON'T FORGET TO ADD YOUR OWN NAME AND TITLE in the "hyperref" package
+% configuration below. THIS INFORMATION GETS EMBEDDED IN THE PDF FINAL PDF DOCUMENT.
+% You can view the information if you view Properties of the PDF document.
+
+
+
+% -----------------------------------------------------------------------
+
+
+
+
+% --------------------- Start of Document Preamble -----------------------
+
+
+\documentclass[letterpaper,12pt,titlepage,oneside,final]{book}
+\newcommand{\package}[1]{\textbf{#1}} % package names in bold text
+\newcommand{\cmmd}[1]{\textbackslash\texttt{#1}} % command name in tt font 
+\newcommand{\href}[1]{#1} % does nothing, but defines the command so the
+\usepackage[utf8]{inputenc}
+\usepackage{listings}
+\usepackage{color}
+\definecolor{codegray}{rgb}{0.95,0.95,0.95}
+\lstset{
+  backgroundcolor=\color{codegray},
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  frame=single
+}
+ \usepackage{array}
+\usepackage{ifthen}
+\newboolean{PrintVersion}
+\setboolean{PrintVersion}{false} 
+% CHANGE THIS VALUE TO "true" as necessary, to improve printed results for hard copies
+% by overriding some options of the hyperref package below.
+
+%\usepackage{nomencl} % For a nomenclature (optional; available from ctan.org)
+\usepackage{amsmath,amssymb,amstext} % Lots of math symbols and environments
+\usepackage[pdftex]{graphicx} % For including graphics N.B. pdftex graphics driver 
+\usepackage[top=2cm, bottom=2cm, left=0.5cm, right=0.5cm]{geometry}
+\setlength{\parindent}{0pt}
+\usepackage[pdftex,pagebackref=false]{hyperref} % with basic options
+		% N.B. pagebackref=true provides links back from the References to the body text. This can cause trouble for printing.
+\usepackage{csquotes} 
+\usepackage[utf8]{inputenc}
+\usepackage{textgreek}  % Allows Greek letters 
+
+\hypersetup{
+    plainpages=false,       % needed if Roman numbers in frontpages
+    pdfpagelabels=true,     % adds page number as label in Acrobat's page count
+    bookmarks=true,         % show bookmarks bar?
+    unicode=false,          % non-Latin characters in Acrobat’s bookmarks
+    pdftoolbar=true,        % show Acrobat’s toolbar?
+    pdfmenubar=true,        % show Acrobat’s menu?
+    pdffitwindow=false,     % window fit to page when opened
+    pdfstartview={FitH},    % fits the width of the page to the window
+    %pdftitle={uWaterloo\ LaTeX\ Thesis\ Template},    % title: CHANGE THIS TEXT!
+%    pdfauthor={Author},    % author: CHANGE THIS TEXT! and uncomment this line
+%    pdfsubject={Subject},  % subject: CHANGE THIS TEXT! and uncomment this line
+%    pdfkeywords={keyword1} {key2} {key3}, % list of keywords, and uncomment this line if desired
+    pdfnewwindow=true,      % links in new window
+    colorlinks=true,        % false: boxed links; true: colored links
+    linkcolor=blue,         % color of internal links
+    citecolor=green,        % color of links to bibliography
+    filecolor=magenta,      % color of file links
+    urlcolor=cyan           % color of external links
+}
+\ifthenelse{\boolean{PrintVersion}}{   % for improved print quality, change some hyperref options
+\newcommand{\eqn}[0]{\begin{array}{rcl}}%begin an aligned equation - allows for aligning = or inequalities.  Always use with $$ $$
+\newcommand{\eqnend}[0]{\end{array} }  	%end the aligned equation
+
+\newcommand{\qed}[0]{$\square$}        	% make an unfilled square the default for ending a proof
+\newcommand{\eqn}[0]{\begin{array}{rcl}}%begin an aligned equation - allows for aligning = or inequalities.  Always use with $$ $$
+\newcommand{\eqnend}[0]{\end{array} }  	%end the aligned equation
+
+\newcommand{\qed}[0]{$\square$}        	% make an unfilled square the default for ending a proof
+\hypersetup{	% override some previously defined hyperref options
+%    colorlinks,%
+    citecolor=black,%
+    filecolor=black,%
+    linkcolor=black,%
+    urlcolor=black}
+}{} % end of ifthenelse (no else)
+
+% Setting up the page margins...
+% UNESWA Physics thesis requirements specify a minimum of 1 inch (72pt) margin at the
+% top, bottom, and outside page edges and a 1.125 in. (81pt) gutter
+% margin (on binding side). While this is not an issue for electronic
+% viewing, a PDF may be printed, and so we have the same page layout for
+% both printed and electronic versions, we leave the gutter margin in.
+\setlength{\marginparwidth}{0pt} % width of margin notes
+% N.B. If margin notes are used, you must adjust \textwidth, \marginparwidth
+% and \marginparsep so that the space left between the margin notes and page
+% edge is less than 15 mm (0.6 in.)
+\setlength{\marginparsep}{0pt} % width of space between body text and margin notes
+\setlength{\evensidemargin}{0.125in} % Adds 1/8 in. to binding side of all 
+% even-numbered pages when the "twoside" printing option is selected
+\setlength{\oddsidemargin}{0.125in} % Adds 1/8 in. to the left of all pages
+% when "oneside" printing is selected, and to the left of all odd-numbered
+% pages when "twoside" printing is selected
+\setlength{\textwidth}{6.375in} % assuming US letter paper (8.5 in. x 11 in.) and 
+% side margins as above
+\raggedbottom
+
+% The following statement specifies the amount of space between
+% paragraphs. Other reasonable specifications are \bigskipamount and \smallskipamount.
+\setlength{\parskip}{\medskipamount}
+
+% The following statement controls the line spacing.  The default
+% spacing corresponds to good typographic conventions and only slight
+% changes (e.g., perhaps "1.2"), if any, should be made.
+\renewcommand{\baselinestretch}{1} % this is the default line space setting
+
+% By default, each chapter will start on a recto (right-hand side)
+% page.  We also force each section of the front pages to start on 
+% a recto page by inserting \cleardoublepage commands.
+% In many cases, this will require that the verso page be
+% blank and, while it should be counted, a page number should not be
+% printed.  The following statements ensure a page number is not
+% printed on an otherwise blank verso page.
+\let\origdoublepage\cleardoublepage
+\newcommand{\clearemptydoublepage}{%
+  \clearpage{\pagestyle{empty}\origdoublepage}}
+\let\cleardoublepage\clearemptydoublepage
+
+%======================================================================
+%   L O G I C A L    D O C U M E N T -- the content of your thesis
+%======================================================================
+\begin{document}
+
+
+\pagenumbering{roman}
+
+% The contents of the title page are specified in the "titlepage"
+% environment.
+\begin{titlepage}
+        \begin{center}
+        \vspace*{0.5cm}
+
+        \Huge
+        {\bf Pontryagin's Maximum Principle:A Foundational Study}
+
+        \vspace*{0.5cm}
+
+        \normalsize
+        submitted by \\
+
+        \vspace*{0.2cm}
+         
+        \Large
+        Thembinkosi Emmanuel Manikela \\[0.5cm]
+        Student ID - 202102865\\[0.5cm]
+        \textbf{MAT499 Research Project}\\[1.0cm]
+        \textbf{\LARGE Department of Mathematics}
+		$\,$\\
+		\includegraphics[scale=0.3]{uneswa.jpg}
+        \vspace*{1cm}\\
+        
+         
+        \normalsize
+        A project report \\
+        presented to the University of Eswatini \\ 
+        in partial fulfillment of requirements for the degree of \\
+        Bachelor of Science in the Faculty of \\
+        Science and Engineering\\
+		\vspace*{0.2cm}
+        
+        UNESWA, Kwaluseni, Kingdom of Eswatini, 2025 \\
+
+        \vspace*{0.1cm}
+
+        \copyright\ Thembinkosi E. Manikela 2025 \\
+        \end{center}
+\end{titlepage}
+
+% The rest of the front pages should contain no headers and be numbered using Roman numerals starting with `ii'
+\pagestyle{plain}
+\setcounter{page}{2}
+
+\cleardoublepage % Ends the current page and causes all figures and tables that have so far appeared in the input to be printed.
+% In a two-sided printing style, it also makes the next page a right-hand (odd-numbered) page, producing a blank page if necessary.
+ 
+
+
+% D E C L A R A T I O N   P A G E
+% -------------------------------
+  % The following is the sample Delaration Page as provided by the GSO
+  % December 13th, 2006.  It is designed for an electronic thesis.
+  \noindent
+I, the undersigned, \textit{THEMBINKOSI EMMANUEL MANIKELA} a student of \textit{BACHELOR OF SCIENCE}  hereby declare the project work presented in this report is my own work and has been carried out under the supervision of Dr P. Horton of the University of Eswatini.
+
+  \bigskip
+  
+  \noindent
+\textit{This work has not been previously submitted to any other university for any examination.}
+
+  \bigskip
+  $\,$
+    \bigskip
+    $\,$
+    \bigskip
+    
+    $\,$\\
+  ----------------------------------------------------------------------\\
+  Thembinkosi E. Manikela\\
+  Author\\
+  $\,$\\
+  ----------------------------------------------------------------------\\
+  Dr P. Horton, Ph.D. \\
+  Project Supervisor\\
+  
+  $\,$\\
+  ----------------------------------------------------------------------\\
+  Date: {June 8, 2025}
+\cleardoublepage
+%\newpage
+
+% A B S T R A C T
+% ---------------
+
+\begin{center}\textbf{Abstract}\end{center}
+
+This project presents a foundational study of Pontryagin’s Maximum Principle (PMP), a cornerstone in optimal control theory. The work explores the theoretical underpinnings of the PMP and demonstrates its application to dynamic optimization problems, particularly focusing on a linear-quadratic regulator (LQR) model for temperature control sytem. Beginning with a detailed formulation of optimal control problems, the study introduces the Hamiltonian function and derives the necessary conditions for optimality as stipulated by PMP. A practical example is analyzed step-by-step, followed by a real-world application in which the PMP framework is used to design an energy-efficient cooling system. Graphical simulations generated using Python illustrate the optimal temperature trajectory and optimal control input, with further investigations into the effects of varying system parameters such as the cooling(heat loss) rate, terminal time and energy cost coefficient. The study concludes by highlighting the strength of PMP in solving linear optimal control problems. This work aims to bridge theoretical concepts and computational practice, offering valuable insights for students and researchers in applied mathematics and engineering.
+
+\cleardoublepage
+%\newpage
+
+% A C K N O W L E D G E M E N T S
+% -------------------------------
+
+\begin{center}\textbf{Acknowledgements}\end{center}
+
+I want to sincerely thank everyone who helped make this project a success by offering their encouragement, support and advice.
+
+First and foremost, I would like to express my sincere gratitude to Dr. P. Horton, my project supervisor, whose constant support and inspiration were crucial to the success of this project. I would also like to thank my friend and colleague Nduduzo Hlophe for all of his assistance with this project, offering help in modifying the Python codes that were utilised for the project. To everyone else who contributed in ways big or small, whether through advice, moral support, and technical assistance, thank you. Your contributions have not gone unnoticed and are deeply appreciated.
+\cleardoublepage
+%\newpage
+
+% D E D I C A T I O N
+% -------------------
+
+\begin{center}\textbf{Dedication}\end{center}
+
+This project is respectfully dedicated to my mother and my grandmother in recognition of their unwavering support and guidance and to my younger siblings, Nkosingiphile, Lindokuhle and Manqoba, whose presence continues to motivate and inspire me as their elder brother.
+
+\cleardoublepage
+%\newpage
+
+% T A B L E   O F   C O N T E N T S
+% ---------------------------------
+\renewcommand\contentsname{Table of Contents}
+\tableofcontents
+\cleardoublepage
+\phantomsection
+%\newpage
+
+
+ 
+% To include a Nomenclature section
+% \addcontentsline{toc}{chapter}{\textbf{Nomenclature}}
+% \renewcommand{\nomname}{Nomenclature}
+% \printglossary
+% \cleardoublepage
+% \phantomsection % allows hyperref to link to the correct page
+% \newpage
+
+% Change page numbering back to Arabic numerals
+\pagenumbering{arabic}
+
+
+%----------------------------------------------------------------------
+% MAIN BODY
+%----------------------------------------------------------------------
+
+%======================================================================
+\chapter{Introduction}
+%======================================================================
+\section{Background }
+
+In the realm of optimal control theory, where the quest for efficiency and minimal cost reigns supreme, the Pontryagin Maximum Principle(PMP) is an important principle that offers a systematic way to deduce the best strategies, which could be used to improve performance and lower costs for a wide range of applications including but not limited to engineering and finance as well as economics\cite{lewis1986optimal}. This research project seeks to study the Pontryagin Maximum Principle in its basic form and apply it to a real-world problem (linear-quadratic regulator (LQR) problem), providing a comprehensive understanding of its theoretical foundations and practical applications in optimal control theory.\\
+
+The PMP was developed in 1956 by a Soviet Russian mathematician called Lev Semenovich Pontryagin and his colleagues at the Steklov Mathematical Institute\cite{pontryagin1962mathematical}, its initial application was seen in the maximization of the terminal speed of a rocket, an application in engineering problem. The development of the maximum Principle was a surprising breakthrough and it added in methods that are used to solve optimal control problems in the field called optimal control theory and it is a stepping stone, with an objective of determining the control signals that cause a process to satisfy the physical constraints and at the same time minimize or maximize a performance criterion\cite{kirk2004optimal}.\\
+
+This area of optimal control has become incredibly important and is thriving in applied mathematics today. An optimal control is an admissible control which maximizes the objective function\cite{sethi2000optimal}. The PMP provides necessary conditions for optimality in control problems, allowing researchers to determine the control strategies that minimize or maximize a given performance criterion. \\
+
+The PMP is actually a theorem with necessary conditions for an optimal solution which will be demonstrated in chapter 2 using an example in optimal control. A theorem is defined as a statement or proposition that has been proven to be true. The PMP is a great tool used in optimal control theory which is a branch of mathematics developed to find optimal ways to control a dynamic system. A dynamic system is a system that changes over time. This principle works in line with optimization, a mathematical process of finding the best solution from a set of possible choices, based on defined constraints.\cite{gamkrelidze2006discovery,sethi2000optimal}.\\
+
+The existence of state constraints makes the implementation of the PMP to be difficult and requires additional conditions to maintain the feasibility of the controls. By state constraints we mean conditions that are imposed and must not be violated, like  that of temperature regulation in a system, the state constraint may be that we are told that the temperature must not go beyond a stated level temperature. In the study of optimal control problems with state constraints, researchers found it difficult to formulate and solve these constrained problems \cite{ferreira2004optimal}.\\
+
+To improve the application of the Pontryagin Maximum Principle, some researchers interested in developing the PMP came out with several strategies that can be employed. One of the strategies is improving computational methodologies through the use of numerical techniques,  such as the shooting and collocation methods, which will make it easier to deal with nonlinear systems \cite{bielecki2001optimal,article}.\\
+
+The PMP has been a central and innovative concept in the study of applications to engineering, economics, biological systems since its development. Researchers such as J. A. McLachlan  have contributed to the formulation within mathematics of the PMP in complex systems. Although being widely applicable, researchers have faced some difficulties while using the PMP. Nonetheless, the achievement of optimality conditions could be challenging, especially for nonlinear systems \cite{bryson1975applied,mclachlan1992pontryagin}. \\
+
+This principle takes differential equations (such as Hamilton's equations) and optimization, and gives them some great insights into what is going on in nature to figure out the underpinnings of optimality in dynamic systems. It is precisely the study and eventual expansion of this principle which has brought to light new mathematical precision and obtained cutting edge results in theory for minimum control problems \cite{bertsekas1995dynamic}. The research efforts are adding to the theoretical knowledge and practical applications of optimization across a wide spectrum of domains, thereby highlighting the relevance and significance of PMP\cite{sethi2000optimal}.\\
+
+\section{Aim of the project}
+
+The aim of this project is to study the Pontryagin Maximum Principle in its basic form and apply it to a real-world problem, a linear-quadratic regulator (LQR) problem, providing a comprehensive understanding of its theoretical foundations and practical applications in optimal control theory.
+\newpage
+\section{Objectives}
+The following objectives will be employed to reach the aim of the study,
+\begin{itemize}
+\item Define optimal control problems and their components (state variables, control
+variables, objective function, constraints).
+\item Discuss the importance of optimal control in various fields (engineering,
+economics and health systems.)
+\item Introduce the Hamiltonian function and its role in PMP.
+\item Derive the necessary conditions for optimality .
+\item Explore the visualisation of the optimal solutions obtained when applying the PMP to an optimal control problem.
+\item Apply PMP to a simple control problem, a linear-quadratic regulator
+(LQR) problem.
+\item Analyze the obtained optimal control solution.
+\end{itemize}
+
+\section{Significance of optimal control}
+
+The Significance of this principle is that optimization is used across many industries and disciplines to make better choices by improving efficiency. It is used to design controllers in control theory that satisfy a given performance criteria for a dynamic linear system \cite{todorov2006optimal}, which requires framing problems in a manner that enables the systematical and comprehensive comparison of alternative solutions to identify the best solution. In economic systems the PMP is implemented to make decisions on product propagation which can depend on the price a ﬁrm charges and on its marketing effort\cite{weber2011optimal}. In marketing optimal control theory have found its way to exist, whereby businesses estimate the dynamics of their sales of products and advertising price over time\cite{sethi2000optimal}.\\
+
+Physicists and engineers used this principle to improve process performance in quantum technologies, with applications in quantum computing, quantum sensing and quantum simulations. They apply the PMP in designing time-varying electromagnetic fields (control pulses) in quantum technologies, improving the performance of quantum computing, quantum sensing, and quantum simulations. By maximizing the Hamiltonian, the PMP ensures accuracy in quantum operations and accurate simulations with minimal time, minimal energy and minimal errors.\cite{Acín_2018}.\\
+
+In engineering this principle is used  to design and control systems, such as spacecraft trajectories and automated manufacturing processes. Studying this principle can provide deep insights into the mathematical structure of dynamic optimization problems and help the researcher develop a stronger understanding of the underlying theoretical concepts.\\
+
+In  Health system, mathematics is used to model infectious diseases with the interest of controlling the dynamics of diseases, the PMP was employed to find the best solution of controlling the dynamics of these diseases, for instance  modeling the Covid-19 pandemic\cite{FATMAWATI2023100273}, with aim of determining the optimal solution in preventing the spread of the virus.\\  
+
+\enquote{The following examples of optimal control problems are quoted directly from Liberzon's textbook\cite[page.2]{liberzon2012calculus}.}
+
+\begin{itemize}
+\item Send a rocket to the moon with minimal fuel consumption.
+\item Produce a given amount of chemical in minimal time and/or with
+minimal amount of catalyst used (or maximize the amount produced
+in given time).
+\item Bring sales of a new product to a desired level while minimizing the
+amount of money spent on the advertising campaign.
+\item Maximize throughput or accuracy of information transmission over a
+communication channel with a given bandwidth/capacity.
+\end{itemize}
+This indicates that many processes in nature are governed by solutions to some optimization problems, although in some situations we do not know exactly what is being optimized.
+
+\section{Scope and Limitations of the study}
+
+This project is not basically interested in the proposed opinions which can help develop the principle  and come out with solutions for unsolved problems and challenges that have risen in the application of the PMP. This research is a foundational study, with an aim of exploring the PMP in its basic form, providing a comprehensive understanding of its theoretical foundations and practical applications in optimal control theory. The study will involve a detailed analysis of the principle, its mathematical formulation, and examples of its application in engineering. The study guidelines are outlined in the objectives section, so it will not go beyond these guidelines.\\ 
+
+\section{Overview of Methodology}
+The method to be employed in this study is as follows;
+\begin{itemize}
+\item \textbf{Theoretical Analysis}: Detailed examination of the mathematical formulation of PMP, including necessary conditions for optimality.
+\item \textbf{Examples and Applications}: Presentation of an example where PMP is applied to solve control problems. 
+\end{itemize}
+
+\section{Expected Outcomes}
+At the end of the study, the researcher should possess the following outcomes, 
+\begin{itemize}
+\item \textbf{Understanding of PMP}: A thorough understanding of the Pontryagin Maximum Principle in its basic form.
+\item \textbf{Practical Applications}: Demonstration of how PMP can be applied to solve real-world control problem LQR problem.
+\end{itemize}
+
+\section{Structure Preview}
+This document is organized as follows:
+\begin{itemize}
+    \item \textbf{Chapter 2:}This chapter presents an overview of theoretical foundation on how an optimal control problem looks and outline the theorem of the PMP. An example will be given to demonstrate how the PMP works also the visualisation of the solutions obtained when applying the PMP to the optimal control problem will be presented in this chapter.
+    \item \textbf{Chapter 3:} This chapter presents the Linear-Quadratic Regulator(LQR) problem which is a real world problem.
+    \item \textbf{Chapter 4:}This chapter presents the discussion of results obtained from the LQR problem.
+    \item \textbf{Chapter 5:} This chapter presents the conclusion of the study and recommendations. 
+    \item \textbf{Appendix:} This presents the python codes used to generate all the figures in this project.
+\end{itemize}
+
+
+
+\chapter{Theoretical Foundations}
+
+
+This chapter aims to provide an overview of optimal control problems and how are they related to the PMP. The formulation of an optimal control problem has some special requirements and notation which is fundamental to every control problem\cite{kirk2004optimal}.The requirements for formulation of an optimal control problem are as follows;
+\begin{enumerate}
+\item A mathematical model of the process to be controlled.
+\item A statement of the physical constraints, i.e. boundary conditions.
+\item Specification of a performance criterion, the cost functional.
+\end{enumerate}
+
+The PMP is applicable to dynamic systems that are controllable. These systems are characterised by state variables $x=(x_1,x_2,\cdots,x_n)^T$, i.e. state vector of the system, which represent the system's status at any given point, and control variables $u=(u_1,u_2,\cdots,u_m)^T$, i.e. control vector, which are inputs that can be manipulated to influence the system's behaviour. A system is controllable if it can be described by an $n$-dimensional vector differential equation(in state variable form)
+\begin{equation}
+\dot{x}=f(x,u(t)) ,
+\label{eq2.1}
+\end{equation}
+where $x\in \mathbb{R}^{n}$ is the state variable and $u$ is the control input taking values in some control set  $\mathcal{U} \in \mathbb{R}^m
+$. Both $x$ and $u$ are functions of time $t$. The problem then is to find a control $u(t)\in \mathcal{U}$ by maximising the Hamiltonian, such that the corresponding trajectory $x(t)$ of the equation\eqref{eq2.1} is steered from a given point $x^0$ (initial state) to some other given point $x^1$ (terminal state) \cite{pontryagin1962mathematical}. \\
+
+Note that $x(t_0)=x^0$ and $x(t_1)=x^1$. Superscripts are used to distinguish the states  from the state variables.
+
+This problem has a performance criterion(known as the cost functional) to be either minimized or maximized depending on the requirements of the problem. For instance, in economics it can be a cost to be minimized in producing goods or a profit to be maximized in selling goods. The cost functional $J$ is defined as,
+\begin{equation}
+J=F(x^1)+\int_{t_0}^{t_1} f(x,u(t))dt
+\label{eq2.2}
+\end{equation}
+where $F(x^1)$ is the terminal cost since it gives the cost according to the terminal state of the system and $f(x,u)$ is the running cost, which depends on the state of the system along the trajectory of the solution and on the values of the controls employed in the solution.\\
+
+The cost functional refers to the cost of steering the system from its initial state to its terminal state by applying admissible controls. $t_1$ is the final(or terminal) time and $x^1$ is the final(or terminal) state which belongs to some given target state. The primary function of the cost functional is to assign a cost value to each admissible control in the set of control functions $u$ for a given initial point $(x^0)$\cite{liberzon2012calculus}.\\
+
+The PMP works in line with a Hamiltonian, which is formulated as follows,
+\begin{align}
+H(x,\phi,u)&=\phi\cdot f\\
+&=\sum_{i=0}^{n} \phi_i f_i\\
+&=\sum_{i=0}^{n}\phi_i\dot{x}_i
+\label{eq2.3}
+\end{align}
+where $\phi \cdot f $ is the scalar product of  $\phi\in\mathbb{R}^n$(known as co-state variable) and $f$. It is noted that $\dot{x}_i=f_i$ as defined by\eqref{eq2.1}. The primary function of the Hamiltonian is to provide a criterion for selecting the optimal control. The optimal control is found by maximizing the Hamiltonian at each point in time along the trajectory of the system. This maximization condition ensures that the chosen control inputs lead to the best possible performance as defined by the objective function \cite{mclachlan1992pontryagin}. The Hamiltonian serves as a bridge between the system's dynamics and the optimization process, guiding the decision-making in optimal control applications.\\
+
+The PMP declares that, for a control $u(t)$,  where $t_0\leq t\leq t_1$, and the corresponding trajectory $ x(t)$ to be optimal, it is necessary that there exist a nonzero variable vector $\phi(t)$ such that $u(t)$, $x(t)$ and $\phi(t)$ satisfy the following canonical system of equations known as Hamilton's equations, 
+\begin{equation}\label{eq:1}
+\dot{x_i}=\frac{\partial{H}}{\partial\phi_i} \qquad \dot{\phi_i}=-\frac{\partial{H}}{\partial{x_i}}
+\end{equation}
+and $H$ is maximized.\\
+
+In optimal control theory, systems are classified according to the form of their state equations. They are described by the terms \textit{linear, non-linear, autonomous} and \textit{non-autonomous}.\\
+
+An autonomous system is a system in which time $t$ does not appear explicitly in the state equations. Otherwise, the system is non-autonomous. For autonomous systems we may take $t_0=0$. When we say that time $t$ does not appear explicitly in the state equations, we mean that the equations do not contain the variable $t$ as an independent input . \\
+
+A system is called a linear system if it can be written as
+\begin{equation}
+\dot{x}(t) = Ax(t) + Bu(t)
+\label{eqn4}
+\end{equation}
+where $A$ is an $n\times n$ matrix and $B$ is an $n\times m$ matrix; otherwise, it is called non-linear.\\
+
+A linear system is autonomous if $A$ and $B$ both have constant entries,i.e. $A$ and $B$ are constant matrices; otherwise, it is non-autonomous\cite[page.17]{kirk2004optimal}.The study will deal with systems that are linear and autonomous.\\ 
+
+The optimal control problem can then be posed as follows: Find a path $x$ and control $u$ such that the system given by
+\begin{equation}
+\dot{x}=f(x,u)
+\label{eq7.0}
+\end{equation}
+is steered from $x(t_0)=x^{0}$ to $x(t_1)=x^{1}$ in such a way that the functional 
+\begin{equation*}
+J=F(x^1)+\int_{t_0}^{t_1} f_0(x,u)\, dt 
+\end{equation*}
+is minimized. Given a special case where the terminal cost $F\equiv 0$, the terminal cost is neglected because when evaluated at $x^1$ it just gives the cost in the final state, yet we want the cost of taking the system from its initial state to terminal state. The functional becomes,
+\begin{equation}
+J=\int_{t_0}^{t_1} f_0(x,u)\, dt
+\label{eq7.1}
+\end{equation}
+
+In order to solve this problem we introduce a state variable $x_0$ such that 
+\begin{equation*}
+x_0(t)=\int_{t_0}^{t} f_0(x,u)\, d\tau
+\end{equation*}
+ by fundamental theorem of calculus $\dot x_0=f_0$ so that $x_0(t_1)=J$, then the Hamiltonian becomes,
+ \begin{equation*}
+H=\phi_0 f_0 + \phi_1 f_1 +\ldots+\phi_n f_n
+\end{equation*}
+because $H$ does not depend on $x_0$ then,
+\begin{equation*}
+\dot\phi_0=-\frac{\partial H}{\partial x_0}=0
+\end{equation*}
+which leads to $\phi_0=k$, where $k$ is a constant. The PMP requires that the constant $\phi_0=-1$ which implies $k=-1$. $\phi_0=-1$ to ensure that the Hamiltonian is maximized. Then the Hamiltonian is written as
+\begin{equation}
+H(x,\phi,u)=-f_0 + \sum_{i=1}^{n} \phi_i .f_i
+\end{equation}
+For the PMP, we find $u$ that maximises $H$. If there are no successful controls, the system is not controllable from the given initial state to the target set. If the system is controllable, there will be many successful controls, each with a corresponding value of the cost functional $J$. 
+\newpage
+The analysis of the obtained solution are as follows;
+\begin{itemize}
+\item The control $u^{\ast}$ that minimizes $J$ is called the \textit{optimal control}.
+\item The corresponding path $x^{\ast}$ is called the \textit{optimal path}.
+\item The corresponding cost is called the \textit{optimal cost} and will be\label{eq24}
+ denoted by $J^{\ast}$.
+\end{itemize}
+The Hamiltonian $H$ is described as the energy of the system in Hamiltonian mechanics(kinetic energy plus potential energy), but in optimal control it is defined as a scalar-valued function that combines the cost of taking the system from initial state to terminal state, system dynamics and co-state variables.
+
+\section{The Basic Pontryagin Maximum Principle}
+Earlier on, it was stated that the PMP is actually a \textbf{Theorem}, this section outlines the theorem for the basic Pontryagin Maximum Principle.\\
+
+Suppose the problem described in equations\eqref{eq7.0} and \eqref{eq7.1} has an optimal solution with optimal control $u^{\ast}$. Then the following conditions must hold:
+\begin{enumerate}
+\item $\phi_0=-1$
+\item $u^{\ast}$ is the control function for which $H$ has its supremum for all $u \in \mathcal{U}$, the set of admissible controls,
+\item the co-state equations have a solution ${\phi}^{\ast}$ and state equations have a solution $x^{\ast}$ which takes the values of $x^{0}$ at $t=0$ and $x^{1}$ at $t=t_1$,
+\item the Hamiltonian is a constant along the optimal trajectory/path and this constant is zero if the terminal time is free, i.e.,
+\[
+H(x^*, {\phi}^*, u^*) =
+\begin{cases} 
+\text{constant $\neq 0$ }, & \text{if } t_1 \text{ is fixed} \\
+0, & \text{if } t_1 \text{ is free and positive}
+\end{cases}
+\]
+This condition is required to find $t_1$ if $t_1$ is free.
+\end{enumerate}
+\section{PMP Demonstration}
+\label{sec2.2}
+In this section,the basic PMP is demonstrated using an example. Consider the one-dimensional problem with state equation $\dot{x}_1 = x_1 + u_1$ . The initial and terminal states are given by $x_1(0) = x_1^{0} = X$ and $x_1(t_1) = x_1^{1} = 0$, respectively. The cost functional is
+\begin{equation*}
+J=\int_{0}^{t_1} \frac{1}{2}u_1^{2} dt
+\end{equation*}
+Suppose $u_1$ is unbounded. The problem is then a one-dimensional linear autonomous problem with with one unbounded control and with a fixed terminal state and fixed terminal time $t_1$.\\
+
+The PMP procedure is as follows:
+\begin{itemize}
+\item \textbf{Step 1:} Replace the cost functional with a new state variable $x_0$ which satisfies the state equation
+\begin{equation*}
+\dot{x}_0=\frac{1}{2}u_1^{2}
+\end{equation*}
+with boundary conditions $x_0^{0}=0$ and $x_0^{1}=J$.
+\item \textbf{Step 2:} Introduce the co-state variables $\phi_0 , \phi_1$ (one for each state
+variable) and form the Hamiltonian $H=H(x_0,x_1,\phi_0,\phi_1,u_1)$ as it is defined in \eqref{eq2.3}
+\begin{align*}
+H&= \phi_0 \dot{x}_0 + \phi_1 \dot{x}_1 \\
+&= \frac{1}{2} \phi_0 u_1^{2} + \phi_1 (x_1 + u_1)
+\end{align*}
+The co-state equations must satisfy Hamilton’s equations
+\begin{equation*}
+\dot{\phi}_0=-\frac{\partial{H}}{\partial{x_0}}=0,\qquad \dot{\phi}_1=-\frac{\partial{H}}{\partial{x_1}}=-\phi_1.
+\end{equation*}
+The other set of Hamilton's equations 
+\begin{equation*}
+\dot{x}_0=\frac{\partial{H}}{\partial{\phi_0}},\qquad \dot{x}_1=\frac{\partial{H}}{\partial{\phi_1}}
+\end{equation*}
+are just the state equations. \\
+
+Hamilton's equations are a set of differential equations that arise in Hamiltonian mechanics and here in optimal control, with an interest of describing how the state variables and co-state variables change over time.\\
+
+
+\item \textbf{Step 3:} Solve the co-state equations. From $\dot{\phi}_0 = 0$, we find that $\phi_0$ must be a constant. The PMP requires that $\phi_0$ must be negative. Without loss of generality, we take $\phi_0(t) = -1$.\\
+
+The solution for $\phi_1$ is given by
+\begin{align*}
+\dot{\phi}_1&=-\phi_1\\[0.3cm]
+\frac{d\phi_1}{dt}&=-\phi_1\\[0.3cm]
+\frac{d\phi_1}{\phi_1}&=-dt\\[0.3cm]
+\end{align*}
+Taking integral both sides gives
+\begin{align*}
+\ln|\phi_1&|=-t+c
+\end{align*}
+where $c$ is a constant of integration.\\
+
+Taking exponential both sides gives
+\begin{equation}
+\phi_1(t)=Ke^{-t}
+\label{eqn1}
+\end{equation}
+where $K=e^{c}$ is a constant to be determined.
+\item \textbf{Step 4:} Find the control $u_1(t)$ that maximizes $H$ as a function of $u_1$ .
+For this example, $H$ can be written as
+\begin{equation*}
+H=-\frac{1}{2}u_1^{2}+\phi_1(x_1+u_1)
+\end{equation*}
+The maximum principle requires $H$ be a maximum, so the $u_1$ that maximizes $H$ is given by
+\begin{align*}
+\frac{\partial{H}}{\partial{u_1}}&=0\\
+-u_1+\phi_1&=0\\
+u_1&=\phi_1\\
+&=Ke^{-t}
+\end{align*}
+Using equation\eqref{eqn1}, the solution of $u_1$ is found above.
+\item \textbf{Step 5:} Solve the state equations. In this case, we solve the equation
+\begin{equation}
+\dot{x}_1=x_1+u_1
+\label{eqn2}
+\end{equation}
+Substitute $u_1=Ke^{-t}$ into equation\eqref{eqn2}, to have the state equation as follows,
+\begin{equation*}
+\dot{x}_1=x_1+Ke^{-t}
+\end{equation*}
+The solution is given by
+\begin{equation}
+\frac{dx_1}{dt}-x_1=Ke^{-t}
+\label{eq4}
+\end{equation}
+Find the integrating factor
+\begin{equation*}
+\mu(t)=e^{-\int dt}=e^{-t}
+\end{equation*}
+Multiply both sides of equation\eqref{eq4} with the integrating factor,
+\begin{align*}
+e^{-t}\frac{dx_1}{dt}-x_1 e^{-t}&=Ke^{-2t}\\
+\frac{d}{dt}(x_1e^{-t})&=Ke^{-2t}\\
+x_1e^{-t}&=\int Ke^{-2t}\\
+x_1e^{-t}&=-\frac{1}{2}Ke^{-2t}+c
+\end{align*}
+where $c$ is a constant of integration, then 
+\begin{equation}
+x_1=-\frac{1}{2}Ke^{-t}+ce^{t}
+\label{eqn3}
+\end{equation}
+Applying the initial condition $x_1(0)=X$, we get,
+\begin{equation*}
+    c=X+\frac{1}{2}K
+\end{equation*}
+Then substituting $c$ into equation\eqref{eqn3}, we get
+\begin{equation}
+x_1(t)=-\frac{1}{2}Ke^{-t}+(X+\frac{1}{2}K)e^{t}
+\label{eq2.7}
+\end{equation}
+The target $x_1^1 = 0$ is to be reached in time $t_1$ , so applying the terminal condition to equation\eqref{eq2.7}, we get
+\begin{equation*}
+x_1(t_1)=-\frac{1}{2}Ke^{-t_1}+(X+\frac{1}{2}Ke^{t_1})=0
+\end{equation*}
+\begin{align*}
+-\frac{1}{2}Ke^{-t_1}+\left ( X+\frac{1}{2}K\right )e^{t_1}&=0\\
+-\frac{1}{2}Ke^{-t_1}+\frac{1}{2}Ke^{t_1}+Xe^{t_1}&=0\\
+-\frac{1}{2}K\left ( e^{-t_1}-e^{t_1}\right )&=-Xe^{t_1}\\
+K&=\frac{2Xe^{t_1}}{e^{-t_1}-e^{t_1}}\\
+K&=\frac{2Xe^{}t_1}{-e^{t_1}\left ( 1-e^{-2t_1}\right )}\\
+K&=-\frac{2X}{1-e^{-2t_1}}
+\end{align*}
+The optimal solution is found to be 
+\begin{equation*}
+u_1(t)=Ke^{-t},\qquad x_1(t)=-\frac{1}{2}Ke^{-t}+(X+\frac{1}{2}K)e^{t},
+\end{equation*}
+where $ K=-\frac{2X}{1-e^{-2t_1}}$.\\
+
+The associated cost functional is
+\begin{align*}
+J&=\int_{0}^{t_1} \frac{1}{2}u_1^{2}(t)dt\\
+&=-\frac{1}{4}K^{2}e^{-2t}\bigg|_{0}^{t_1}\\
+&=\frac{X^{2}}{1-e^{-2t_1}}
+\end{align*}
+This completes the solution of the problem. If the problem has an optimal solution, the PMP has found it and the solution is unique. There is one more result which is part of the PMP but which we have not used:\\
+
+When the Hamiltonian $H$ is evaluated along the optimal path, the result is a constant,
+
+For this example, 
+\begin{align*}
+    H&=-\frac{1}{2}u_1^2+\phi_1(x_1+u_1)\\
+   H &=-\frac{1}{2}(Ke^{-t})^2+Ke^{-t}\left [-\frac{1}{2}Ke^{-t}+\left (X+\frac{1}{2}K\right )e^{t}+Ke^{-t}\right ]\\
+    H&=-\frac{1}{2}K^2e^{-2t}-\frac{1}{2}K^2e^{-2t}+K\left (X+\frac{1}{2}K\right  )+K^2e^{-2t}\\
+   H &=-K^2e^{-2t}+K^2e^{-2t}+K\left (X+\frac{1}{2}K\right )\\
+  H  &=K\left ( X+\frac{1}{2}K\right )
+\end{align*}
+which is a constant since $t_1$ is fixed. Taking into consideration that $K$ and $X$ are also constants because $K$ also depend on $t_1$.
+\end{itemize}
+
+\section{Visualization of the solutions }
+
+In this section, we explore the visualization of the optimal solutions obtained when applying the PMP to the one dimensional problem above. We will visualize the solutions using Python. We consider the example used to demonstrate how the PMP is applied to optimal control problems with the unknown variables ($X$, $K$ and $t_1$). We assign values to $X=1$ and $t_1=2$ in order to clearly visualize the behaviour of the optimal solutions  with understanding.
+ 
+\section{Graphical Results }
+  With $t_1=2$ and $X=1$, we evaluate $x_1(t)$. We start by evaluating the value of $K$ first
+    \begin{align*}
+    K&=-\frac{2(1)}{1-e^{-2(2)}}\approx -2.0373\\
+    x_1(2)&=-\frac{1}{2}\left (-2.0373\right )e^{-2}+\left (1+\frac{1}{2}(-2.0373)\right )e^2=0\\
+H&=-2.0373\left ( 1+\frac{1}{2}(-2.0373)\right )\approx 0.038\\
+\end{align*}
+\newpage
+    \begin{center}
+        \textbf{\underline{Graph showing performance evaluation}}
+    \end{center}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{correct_version_positive.png} 
+    \caption{Performance evaluation}
+    \label{fig1}
+\end{figure}
+ 
+    \subsection*{Graph Analysis}
+    
+$x_1(t)$ is the trajectory which refers to how the state variable $x_1(t)$ evolves over time under the influence of the control $u(t)$. The graph starts at $X=1$ and decreases to zero at $t_1=2$. It reflects that the system is being steered optimally from its initial state $x_1^0=1$ to the desired terminal state ($x_1^1=0$). When the trajectory $x(t)$ decreases over time, it means that the control $u(t)$ is doing work of pulling the system down i.e. decreasing the state variable.\\
+ \newpage   
+$u_1(t)$ is the optimal control input which begins low and increases exponentially with time. The control input tells how much and in what direction to apply effort to drive the system towards the desired goal. The control is chosen in such a way that it maximizes  the Hamiltonian at each moment in time. In real life situation,  let us consider someone driving a car from point A to point B and given that $x_1(t)$ represents the velocity of the car. If the driver is above the target velocity, he/she gently presses the brake over time to slow down to the target velocity. In this situation the control $u_1(t)$ is the brake.
+
+The Hamiltonian is constant and not zero, confirming the theoretical PMP prediction that the Hamiltonian remains constant along an optimal trajectory when the terminal time $t_1$ is fixed.
+
+
+                  
+ \chapter{Linear Quadratic Regulator(LQR) Problem}       
+
+\section{Introduction}
+In this chapter we are going to construct and solve a LQR problem for a temperature control system with the objective of minimizing energy consumption. The optimal control and state trajectory is derived with respect to the PMP, and a Python code is written to illustrate the system's response graphically as it cools to the specified temperature. The LQR problem is methodically resolved by the PMP using precise frameworks and structure as in previous chapter.\\
+
+\subsection{LQR definition}
+
+This is a specific type of optimal control problem where the cost functional is quadratic and the system dynamics is linear.\\
+
+A Linear Quadratic Regulator (LQR) is best known for its use in optimal control theory. Specifically, it determines the most effective control action for a linear system with the goal of minimizing a cost function which is quadratic in nature relative to both the state of the system and the control input applied to the system. 
+
+\subsection{Motivation for the temperature control system}
+In many systems where stability affects efficiency, safety and performance, maintaining a precise temperature is crucial. Efficient temperature control enhances consistency and saves energy. A strong interest in the disciplines of physics, mathematics, and engineering that naturally converge in the design and analysis of control systems made this problem particularly attractive. It offered a chance to apply theoretical understanding of the PMP to a real-world problem. 
+
+\section{Problem Formulation}
+
+We are designing a smart temperature control system that will cool a room from $X ^\circ \mathrm{C}$ by $T^\circ \mathrm{C}$ in time $t_1$ using minimal electrical energy. Using a linear dynamic model, the system modifies cooling power to effectively lower the temperature. The goal is to reach the target temperature exactly at the specified time, while minimizing energy consumption.
+
+\subsection{System Model}
+
+The temperature control system is modeled as follows:
+\begin{itemize}
+    \item \textbf{State Variable}: $ x_1(t) \in \mathbb{R}^{n} $, represents the temperature of the room.
+    \item \textbf{Control Variable}: $ u_1(t) \in \mathbb{R}^{m} $, represents the control which is the cooling power input.
+    \item \textbf{System Dynamics}:
+    \begin{align*}
+    \dot{x}_1(t) = -\alpha x_1(t) + u_1(t),
+    \end{align*}
+    where $\alpha > 0 $ is the heat loss rate.
+    \item \textbf{Boundary Conditions}:
+    \begin{align*}
+    x_1(0)= X, \quad x_1(t_1) = X-T,
+    \end{align*}
+    \item \textbf{Cost Functional};
+    \begin{align*}
+    J = \int_0^{t_1} \frac{1}{2} q u_1^2(t) \, dt,
+    \end{align*}
+    where $ q > 0 $ is the energy cost coefficient. According to equation\eqref{eqn4} this is a one dimensional problem which is linear and autonomous. Where $n=m=1$, so $A$ and $B$ are just $1\times 1$ matrices of this problem.
+\end{itemize}
+
+\section*{Solution Using PMP}
+We apply PMP to derive the optimal control $ u_1(t)$  and optimal state trajectory $x_1(t)$. We follow the same steps as in section\eqref{sec2.2}
+\begin{itemize}
+\item \textbf{Step 1:} Replace the cost functional with a new state variable $x_0$
+which satisfies the state equation define as $x_0(t)$ for the cost:
+\begin{align*}
+    \dot{x}_0 = \frac{1}{2} q u_1^2
+\end{align*}
+with the boundary conditions $x_0(0) = 0$ and $x_0(t_1) = J$.
+The state equation is:
+\begin{align*}
+    \dot{x}_1 = -\alpha x_1 + u_1.
+\end{align*}
+\item \textbf{Step 2:} Introduce the co-state variables $\phi_0$ , $\phi_1$ (one for each state variable) and form the Hamiltonian. The Hamiltonian is given by
+\begin{align*}
+    H = \frac{1}{2}\phi_0 q u_1^2 + \phi_1 (-\alpha x_1 + u_1)
+\end{align*}
+The co-state equations must satisfy Hamilton’s equations
+\begin{align*}
+    \dot{\phi}_0=-\frac{\partial H}{\partial x_0}=0 \qquad \dot{\phi}_1=-\frac{\partial H}{\partial x_1}=\alpha\phi_1 
+\end{align*}
+The other set of Hamilton's equations
+\begin{align*}
+    \dot{x_0}=\frac{\partial H}{\partial \phi_0}, \qquad \dot{x_1}=\frac{\partial H}{\partial \phi_1}
+\end{align*}
+are just the state equations.
+
+\item \textbf{Step 3}: Solve the co-state equations. From $\phi_0 = 0$, we find that $\phi_0$
+must be a constant. The PMP requires that $\phi_0$ must be negative. Without loss of generality, we take $\phi_0 = -1$.
+\begin{align*}
+    \dot{\phi}_0 = -\frac{\partial H}{\partial x_0} = 0 \\
+    \implies \phi_0 = -1
+\end{align*}
+
+\begin{align*}
+  \dot{\phi}_1 &= -\frac{\partial H}{\partial x_1} = \alpha \phi_1\\
+  \frac{d\phi_1}{dt}&=\alpha\phi_1\\
+  \frac{d\phi_1}{\phi_1}&=\alpha dt\\
+ \int \frac{d\phi_1}{\phi_1}&=\int\alpha dt\\
+ \ln|\phi_1|&=\alpha t+c\\
+  \implies \phi_1(t) &= K e^{\alpha t}  
+\end{align*}
+
+
+where \( K = e^c\) is a constant to be determined.
+
+\item \textbf{Step 4:} Find the control $u_1$ that maximizes $H$
+\begin{align*}
+    \frac{\partial H}{\partial u_1} &= -q u_1 + \phi_1= 0 \\
+    u_1& = \frac{\phi_1}{q} \\
+   u_1 &= \frac{K e^{\alpha t}}{q}
+\end{align*}
+\item \textbf{Step 5:} Solve the state equations. In this case, we solve the equation
+\begin{align*}
+    \dot{x}_1 = -\alpha x_1 + u_1
+\end{align*}
+Substitute \( u_1 =\frac{K e^{\alpha t}}{q}\)
+\begin{align*}
+\dot{x}_1 = -\alpha x_1 + \frac{K e^{\alpha t}}{q}
+\end{align*}
+Solving the Ordinary Differential Equation,
+\begin{align}
+\dot{x}_1 + \alpha x_1 = \frac{K e^{\alpha t}}{q}
+\label{eq21}
+\end{align}
+First find the integrating factor, 
+\begin{equation*}
+\mu=e^{\int \alpha dt}=e^{\alpha t}
+\end{equation*}
+Multiply by the integrating factor on both sides of equation\eqref{eq21}
+\begin{align*}
+\dot{x}_1 e^{\alpha t} +e^{\alpha t} \alpha x_1 &=e^{\alpha t}\frac{K e^{\alpha t}}{q}\\
+\frac{d}{dt} (x_1 e^{\alpha t}) &= \frac{K e^{2\alpha t}}{q}\\ 
+\int d(x_1e^{\alpha t})&=\int \frac{K}{q}e^{2\alpha t}dt\\
+x_1e^{\alpha t}&=\frac{K}{2\alpha q}e^{2\alpha t}+c
+\end{align*}
+where $c$ is a constant of integration.
+\begin{equation}
+x_1(t) = \frac{K e^{\alpha t}}{2\alpha q} + c e^{-\alpha t}
+\label{eq22}
+\end{equation}
+Apply the condition the boundary condition $x_1(0)=X$ to equation\eqref{eq22}
+\begin{align*}
+\frac{K}{2\alpha q}e^{0}+ce^{0}&=X\\
+\frac{K}{2\alpha q}+c&=X\\
+c&=X-\frac{K}{2\alpha q}
+\end{align*}
+Substituting $c$ into equation\eqref{eq22}, we get
+\begin{equation}
+x_1=\frac{K}{2\alpha q}e^{\alpha t}+\left (X-\frac{K}{2\alpha q} \right )e^{-\alpha t}
+\label{eq23}
+\end{equation}
+Apply the condition $x_1(t_1)=X-T$, we get 
+\begin{equation*}
+\frac{K}{2\alpha q}e^{\alpha t_1}+\left ( X-\frac{K}{2\alpha q}\right )e^{-\alpha t_1}=X-T
+\end{equation*}
+We solve for $K$ as follows
+\begin{align*}
+\frac{K}{2\alpha q} ( e^{\alpha t_1} -e^{-\alpha t_1}  )&=X-T-Xe^{-\alpha t_1}\\
+K(e^{\alpha t_1}-e^{-\alpha t_1})&=2\alpha q[X-T-Xe^{-\alpha t_1}]\\[0.3cm]
+\end{align*}
+\begin{align}
+K&=\frac{2\alpha q[X-T-Xe^{-\alpha t_1}]}{e^{\alpha t_1}-e^{-\alpha t_1}}
+\label{eqn5}
+\end{align}
+$c$ is evaluated as follows
+\begin{align*}
+c&=X-\frac{K}{2\alpha q}\\
+c&=X-\frac{1}{2\alpha q}\left[ \frac{2\alpha q[X-T-Xe^{-\alpha t_1}]}{e^{\alpha t_1}-e^{-\alpha t_1}}\right ]\\
+c&=X+\frac{T+Xe^{-\alpha t_1}-X}{e^{\alpha t_1}-e^{-\alpha t_1}}\\
+\end{align*}
+\begin{align}
+c&=\frac{T+Xe^{\alpha t_1}-X}{e^{\alpha t_1}-e^{-\alpha t_1}}
+\label{eqn6}
+\end{align}
+\newpage
+\item \textbf{Optimal Solution:}
+Taking into consideration equations \eqref{eqn5} and \eqref{eqn6}, the optimal trajectory $x_1(t)$, optimal control $u_1(t)$, optimal cost $J$ and the Hamiltonian $H$ are presented as follows;
+
+\begin{align*}
+x_1(t)&=\frac{Ke^{\alpha t}}{2\alpha q}+ce^{-\alpha t}\\[1cm]
+u_1(t)&=\frac{Ke^{\alpha t}}{q}\\[1cm]
+J&=\int_0^{t_1} \frac{1}{2}q\left ( \frac{Ke^{\alpha t}}{q}\right )^{2}\\
+&=\frac{K^{2}}{4\alpha q}e^{2\alpha t}\bigg|_{0}^{t_1}\\
+&=\frac{1}{4\alpha q}(e^{2\alpha t_1}-1)\left\{ \frac{2\alpha q[X-T-Xe^{-\alpha t_1}]}{e^{\alpha t_1}-e^{-\alpha t_1}}\right\}^2\\
+&=\alpha q(e^{2\alpha t_1}-1)\left (\frac{X-T-Xe^{-\alpha t_1}}{e^{\alpha t_1}-e^{-\alpha t_1}}\right )^2\\[1cm]
+H&=-\frac{1}{2}qu_1^{2}+\phi_1(-\alpha x_1+u_1)\\
+&=-\frac{1}{2}q\left( \frac{Ke^{\alpha t}}{q} \right )^{2}+Ke^{\alpha t}\left[-\alpha\left ( \frac{Ke^{\alpha t}}{2\alpha q}+ce^{-\alpha t}\right )+\frac{Ke^{\alpha t}}{q} \right ]\\
+&=-\alpha cK
+\label{eq27}
+\end{align*}
+\end{itemize}
+\newpage
+\subsection{Graphical Results}
+\begin{center}
+    \textbf{\underline{Graph for temperature control system with all parameters fixed}}
+\end{center}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\textwidth]{optimal_temperature_control.png}
+    \caption{ Optimal Temperature Trajectory and optimal control input}
+    \label{fig3.1}
+\end{figure}
+\section*{Graph Analysis}
+In this graph all parameters are fixed, the main focus is to study the beahiour of the system as room cools down from $38^\circ\mathrm{C}$ to $25^\circ\mathrm{C}$. $\alpha = 0.1, q = 1.0, T = 13.0, t_1 = 10.0$.\\ 
+
+The $x_1(t)$ curve starts at $38^\circ\mathrm{C}$ at $t_0=0$ minutes and ends at $25^\circ\mathrm{C}$ at $t_1=10$ minutes. The temperature decreases relatively fast at the beginning and slows down as it approaches the target. At the beginning, the temperature is far from the desired level, so natural cooling and control input are both effective. As the temperature gets closer to the target, the rate of temperature change slows down, the control needs to apply more effort to overcome the reduced natural cooling, but without overshooting the target.\\
+
+
+\section{Variation of parameters}
+\subsection{Graphical Results when $\alpha$ is varied}
+$\alpha$ is the heat loss (cooling) rate which is assumed to occur naturally.
+\begin{center}
+    \textbf{\underline{Graph for temperature control system when $\alpha$ is varied}}
+\end{center}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\textwidth]{lqr_varying_alpha.png}
+    \caption{Varying $\alpha$ and other parameters constant}
+    \label{fig3.2}
+\end{figure}
+\newpage
+
+
+\begin{center}
+    \underline{$\alpha$- values tabulated}
+\end{center}
+\begin{table}[h!]
+\centering
+\begin{tabular}{|>{\centering\arraybackslash}m{5cm}|>{\centering\arraybackslash}m{9cm}|}
+\hline
+\textbf{$\alpha$-value} & \textbf{Description of natural heat loss} \\
+\hline
+0.05 &  Low \\[2pt]
+\hline
+0.075 &  Moderate \\[2pt]
+\hline
+0.1 & High  \\[2pt]
+\hline
+\end{tabular}
+\caption{Table showing  values of $\alpha$}
+\label{tab3.1}
+\end{table}
+\section*{Graph Analysis}
+\subsection*{Optimal trajectory $x_1(t)$ behaviour}
+When $\alpha$ the natural cooling is high, the temperature decreases very quickly without much control effort being applied. When $\alpha$ is moderate, natural cooling is neither strong nor weak and the cooling process is evenly distributed over time, balancing  natural cooling and control cooling power. When $\alpha$ is low the natural cooling is weak, so the temperature decreases more slowly, requiring greater control support.
+
+\subsection*{Optimal control $u_1(t)$ behaviour}
+In this section, we do not compare the graphs of the control input for the three different values of $\alpha$, but we analyse how the control input behaves for each value of $\alpha$. When $\alpha$ is low natural cooling is very weak, so from the blue graph it is observed that the control input works very much from the beginning of the peocess until the target is reached on the specified time. When $\alpha$ is moderate from the green graph it is observed that both the natural cooling and the control effort work together in driving the process to the desired state. When $\alpha$ high so natural cooling is strong  and the control input can afford to start gently and apply less effort over time. The natural cooling can occur due to better ventilation in the room, when heat can easily flow out of the room from the ventilation.
+
+\subsection{Tabular Results when $q$ is varied}
+$q$ is the energy cost coefficient
+\begin{table}[h!]
+\centering
+\begin{tabular}{|>{\centering\arraybackslash}m{5cm}|>{\centering\arraybackslash}m{5cm}|}
+\hline
+\textbf{$\mathbf{q}$} & \textbf{Cost} \\
+\hline
+1 &  14.0463\\[2pt]
+\hline
+5 &  70.2314\\[2pt]
+\hline
+10 & 140.4628 \\[2pt]
+\hline
+\end{tabular}
+\caption{Varying $q$ and other parameters constant}
+\label{tab3.2}
+\end{table}
+\newpage
+The cost measures the total energy used by the control input to cool the room, weighted by the energy cost coefficient $q$. It is observed that as $q$ increases the energy becomes more expensive, the system tries to conserve effort but cannot avoid an overall higher cost due to the problem constraints that it must reach the cooling target exactly at the specified time.\\
+
+In real-world settings this shows an important compromise in control design that increasing the penalty on energy usage does not necessarily reduce total energy cost, especially when the system is under tight constraints. Instead, it shifts the strategy to apply lower control forces, but over a longer or more balanced trajectory, with the certain  consequence that the cost, as weighted by $q$, still increases.
+
+\subsection{Graphical Results when $T$ is varied}
+$T$ is the amount of temperature that should be taken off from the room to reach the target temperature.
+\begin{center}
+    \textbf{\underline{Graph for temperature control system when $T$ is varied}}
+\end{center}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\textwidth]{lqr_varying_T.png}
+    \caption{Varying $T$ and other parameters constant}
+    \label{fig3.3}
+\end{figure}
+\section*{Graph Analysis}
+\subsection*{case 1: $T=13^\circ\mathrm{C}$}
+For this case we look in the blue graphs, the temperature decreases in such a way that both natural cooling and the control effort work together, but the control does not need to push hard to reach the target. The system needs to lose $13^\circ\mathrm{C}$ in 10 minutes, so natural cooling helps and the control also applies a light touch, using enough energy to stay on track. This happens because the gap that needs to be covered is small $13^\circ\mathrm{C}$ so the must not push harder since there is much more time.
+
+\subsection*{case 2: $T=18^\circ\mathrm{C}$}
+
+In this case the focus is in the green graphs where  a larger temperature drop of $18^\circ\mathrm{C}$ occurs, so the temperature must decrease faster to hit the lower target. The control provide more energy input to speed up cooling since the temperature gap to be covered is now larger compared to the case 1.  Natural cooling alone is not enough to reach the tagert of $20^\circ\mathrm{C}$ in 10 minutes, so the control compensates with stronger, earlier intervention.
+
+\subsection*{case 3: $T=23^\circ\mathrm{C}$}
+
+ In this case a very large temperature drop from $38^\circ\mathrm{C}$ to $15^\circ\mathrm{C}$ in 10 minutes, so the control acts very fast initially and increases very rapidly working very hard with maximum effort to evacuate the heat in the room in 10 minutes since the temperature gap to be covered is very large. The room needs to cool down by $23^\circ\mathrm{C} $ in 10 minutes so this is much large, natural cooling cannot do this alone the control needs to quickly intervene and be fast.
+
+
+
+\newpage
+\subsection{Graphical Results when $t_1$ is varied}
+$t_1$ is the terminal time which was fixed when solving the LQR problem, but now we want to study the behaviour of the system when it short and long. 
+\begin{center}
+    \textbf{\underline{Graph for temperature control system when $t_1$ is varied}}
+\end{center}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\textwidth]{lqr_varying_t1.png}
+    \caption{Varying $t_1$ and other parameters constant}
+    \label{fig3.4}
+\end{figure}
+\section*{Graph Analysis}
+The heat loss rate is fixed at $\alpha=0.05$ for this case. First focus on the red graph when the terminal time is long $t_1=20$ minutes. The more time it takes for the room to cool down to the target temperature $25^\circ\mathrm{C}$, the control effort does not need to work harder at the start because there is more time to do the process, but natural cooling happens beacause it is uncontrollable, it is the one that drives down the temperature as time goes on. With a longer terminal time, the system rely more on natural cooling.  \\  
+
+When the terminal time $t_1=15$ minutes, shorter than before, it is observed from the green graphs that the control input and natural cooling work in collaboration together in bringing the temperature to the desired target. However, with the heat loss rate being fixed at $\alpha=0.05$, it means that natural cooling has not that much power in cooling the room down to the desired level, but it works supporting the control input applied .\\
+
+During the time interval $t_1=10$ minutes which correspond to the blue graphs, the control input starts to work from the first point until the given time is reached because the time is very short yet the temperature gap to be covered remains unchanged, so the control is forced to use maximum effort in order to reach the target. Natural cooling is present but not playing a crucial role compared to the two graphs (red \& green).\\
+
+
+
+\chapter{Discussion }
+
+The results obtained through the application of the Pontryagin Maximum Principle (PMP) to the temperature control system offer a deep insight into the dynamic optimization of linear systems. The obtained optimal control and optimal state trajectories align with the theoretical expectations of optimal control behaviour, confirming the effectiveness of the PMP in solving real-world problems like the energy-efficient temperature regulation system.\\
+
+A significant outcome is the exponential behaviour of the optimal control input $u_1(t)$ and the temperature trajectory $x_1(t)$. As seen in figure\eqref{fig3.1}, the temperature decreases from the initial state of $x_1^0=38^\circ\mathrm{C}$ to the target $x_1^1=25^\circ\mathrm{C}$ over the stated time horizon of 10 minutes. The control input begins at a lower level and increases steadily, compensating for the decreasing effect of natural cooling. This behavior reflects how the PMP allocates effort over time to ensure that the system reaches the target state efficiently while minimizing electrical energy usage.\\
+
+The influence of the heat loss coefficient $\alpha$ was analyzed in figure\eqref{fig3.2}, showing how system dynamics are affected by the rate of natural cooling. Higher values of $\alpha$ enhance natural cooling, reducing the burden on control input. In contrast, lower $\alpha$ values require more forceful control strategies. This demonstrates the importance of accurately estimating environmental parameters when designing control systems, especially in applications where energy cost and sustainability is a concern.\\
+
+The tabular analysis in table\eqref{tab3.2} highlighted the impact of the energy cost coefficient . As $q$ increases, the control system becomes more conservative in its actions, however, the total cost still rises due to the higher weight assigned to energy expenditure. This shows a classic control balancing act between system performance and resource utilization. Despite minimizing control effort, constraints on reaching the terminal state within a fixed time force the system to use significant energy, especially when $q$ is high.\\
+
+Further simulations explored the effect of varying the target temperature $T$ on figure\eqref{fig3.3}. It was evident that larger temperature drops, for instance from $38^\circ\mathrm{C}$ to $15^\circ\mathrm{C}$, required stronger and earlier control inputs. The temperature trajectory steepened and the control curve became more significant. The control acts more forcefully when the gap between the initial and final states is large.\\
+
+Figure\eqref{fig3.4} examined variations in terminal time $t_1$. The simulations demonstrated that longer time horizons allow for less forceful control inputs, enabling the system to rely more on natural cooling to achieve the desired terminal state. This validates the theoretical result that when $t_1$ is increased, the Hamiltonian maximization condition allows for less forceful control, which in turn reduces energy consumption. The system’s ability to slow down its control action over a longer period represents an important balancing act between speed and efficiency.\\
+
+The Hamiltonian property of being constant (not zero) along the optimal path was conserved as theoretically expected under fixed terminal time. The graphical and numerical results declare that PMP does not only provides the correct necessary conditions but also leads to practical, energy-efficient solutions when applied systematically.
+
+\chapter{Conclusion}
+
+In conclusion, the aim of the project was to study the Pontryagin Maximum Principle in its basic form and apply it to a real-world problem, a linear-quadratic regulator (LQR) problem, providing a comprehensive understanding of its theoretical foundations and practical applications in optimal control theory. The aim of the project was achieved by employing all the objectives.\\
+
+The study effectively established the framework for optimal control problems, presented the Hamiltonian framework, applied the PMP  and examined the consequences of varying system parameters. The project also achieved a clear understanding of how control input responds to variations in physical system parameters, including the heat loss rate, cost, cooling target and time constraints.\\
+
+The practical implementation of PMP in a Linear Quadratic Regulator (LQR), specifically in the temperature control system, successfully demonstrated the theory’s applicability to engineering systems requiring precision and efficiency. By modeling the system dynamics and applying the optimality conditions, the study achieved optimal control trajectories that minimized energy consumption while respecting boundary conditions.\\
+
+The simulations revealed how various parameters, such as the heat loss rate $\alpha$, energy cost coefficient $q$, temperature drop $T$ and terminal time $t_1$, influenced both the control strategy and the system’s performance. In all cases, the property of the Hamiltonian being constant(not zero) along the optimal trajectory confirmed the theoretical expectations of the PMP under fixed terminal time conditions. \\
+
+This foundational study confirms that the PMP is not just of theoretical interest, but has clear, concrete utility in designing real-world systems, especially those that require energy efficiency. The mathematical precision of the PMP, combined with the computational tools like Python, provides a powerful framework for solving modern control challenges in the field of engineering.\\
+
+Although the Pontryagin Maximum Principle was the main focus of this project, it is important to remember that in optimal control theory there are other effective techniques that can be used to solve optimal control problems. A different technique based on Bellman's Principle of Optimality( via the Hamilton-Jacobi-Bellman equation) is offered by Dynamic Programming (DP), which solves problems by breaking them down into smaller subproblems and recursively building up the solution using value functions\cite{bertsekas1995dynamic}.\\
+
+Dynamic Prgramming  moves forward in time and is suitable for problems involving discrete decision making, in contrast to PMP, which uses a boundary value approach with co-state variables and Hamiltonian maximization\cite{liberzon2012calculus}. With these comparisons, the variety of tools available in optimal control theory demonstrates and stimulates additional research based on the context and problem structure.
+
+\section{Recommendations}
+Firstly, the study recommendation is to extend the study to nonlinear systems and state-constrained optimal control problems where PMP is more difficult to apply directly. Secondly, conduct a comparative analysis between Pontryagin's Maximum Principle, Dynamic Programming and direct numerical optimization methods, such as shooting and collocation methods. Lastly, explore the application of PMP to multi-agent systems, such as temperature regulation in a smart building
+with multiple rooms. Whereby the rooms have different temperature levels and different control inputs need to be employed to work towards a shared goal, that is to say at the end of the process all the rooms must have the same temperature level.
+\appendix
+
+\chapter{Appendix}
+\input{python_codes/codes}
+\bibliographystyle{plain}
+% This specifies the location of the file containing the bibliographic information.  
+% It assumes you're using BibTeX (if not, why not?).
+\cleardoublepage % This is needed if the book class is used, to place the anchor in the correct page,
+                 % because the bibliography will start on its own page.
+                 % Use \clearpage instead if the document class uses the "oneside" argument
+\phantomsection  % With hyperref package, enables hyperlinking from the table of contents to bibliography             
+% The following statement causes the title "References" to be used for the bibliography section:
+\renewcommand*{\bibname}{References}
+
+% Add the References to the Table of Contents
+\addcontentsline{toc}{chapter}{\textbf{References}}
+
+\bibliography{mat499}
+% Tip 5: You can create multiple .bib files to organize your references. 
+% Just list them all in the \bibliogaphy command, separated by commas (no spaces).
+
+% The following statement causes the specified references to be added to the bibliography% even if they were not 
+% cited in the text. The asterisk is a wildcard that causes all entries in the bibliographic database to be included (optional).
+\nocite{*}
+
+\end{document}
+
